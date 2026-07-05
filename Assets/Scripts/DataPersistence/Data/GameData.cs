@@ -28,10 +28,12 @@ public class GameData
 
     public GameData()
     {
+        //Trocado por causa da materia de compiladores
+        isFirstMachine = false;
+        currentCoins = 999;
+        
         currentDay = 0;
-        currentCoins = 0;
         currentGridTier = 0;
-        isFirstMachine = true;
         
         inventoryItemCategories = new List<ItemCategory>();
         inventoryItemTypeIDs = new List<int>();

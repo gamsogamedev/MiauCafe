@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Scriptables.Item;
 using UnityEngine;
 
@@ -14,6 +15,6 @@ public class PedidoScriptableObject : ScriptableObject
     
     public int value;
     public float timer;
-    [SerializeField] public PedidoBase[] pedidos;
+    [SerializeField] public List<PedidoBase> pedidos;
     
 }

@@ -1,4 +1,5 @@
 using DataPersistence;
+using Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -18,23 +19,22 @@ public class MainMenuController : MonoBehaviour, IDataPersistence
     private int _day;
     private int _coins;
     
-    private void Start()
-    {
-        bool hasSaveData = DataPersistenceManager.Instance.HasSaveData();
-
-        if (hasSaveData && (_day != 0 && _day != 5))
-        {
-            Debug.Log("Current loaded day:" + _day);
-            loadButton.interactable = true;
-            GameData.SetActive(true);
-        }
-        else
-        {
-            loadButton.interactable = false;
-            GameData.SetActive(false);
-        }
-        
-    }
+    // private void Start()
+    // {
+    //     bool hasSaveData = DataPersistenceManager.Instance.HasSaveData();
+    //
+    //     if (hasSaveData && (_day != 0 && _day != 5))
+    //     {
+    //         loadButton.interactable = true;
+    //         GameData.SetActive(true);
+    //     }
+    //     else
+    //     {
+    //         loadButton.interactable = false;
+    //         GameData.SetActive(false);
+    //     }
+    //     
+    // }
 
     public void PlaySound()
     {
@@ -43,8 +43,11 @@ public class MainMenuController : MonoBehaviour, IDataPersistence
 
     public void NewGame()
     {
+        if(!GameManager.Instance.CanPlay) return;
+        
         DataPersistenceManager.Instance.NewGame();
-        SceneManager.LoadScene("Intro Scene - FINAL");
+        //TODO: Custom da materia de Compiladores
+        SceneManager.LoadScene("Scene - Bala");
     }
 
     public void LoadGame()

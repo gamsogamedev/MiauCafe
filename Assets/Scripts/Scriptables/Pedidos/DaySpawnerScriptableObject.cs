@@ -1,10 +1,11 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
 public class Day
 {
-    public CompleteClient[] clientList;
+    public List<CompleteClient> clientList;
 }
 
 [Serializable]
@@ -17,5 +18,5 @@ public class CompleteClient
 [CreateAssetMenu(fileName = "DaySpawnerScriptableObject", menuName = "Pedido/DaySpawnerScriptableObject")]
 public class DaySpawnerScriptableObject : ScriptableObject
 {
-    public Day[] days;
+    public List<Day> days;
 }

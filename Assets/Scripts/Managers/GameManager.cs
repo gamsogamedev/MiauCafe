@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Compiladores;
 using DataPersistence;
 using Item.General;
 using Item.Machine;
@@ -13,7 +15,7 @@ namespace Managers
     {
         public static GameManager Instance { get; private set; }
         
-        [SerializeField] private ItemRegistryData itemRegistryData; 
+        [SerializeField] private ItemRegistryData itemRegistryData;
         [SerializeField] private DropRatesData dropRatesData;
 
         [SerializeField] private int coins;
@@ -21,7 +23,8 @@ namespace Managers
         [SerializeField] private DaySpawnerScriptableObject daySpawnerData;
         [SerializeField] private MaxNumberMachines maxNumberMachines;
         
-        
+        [Header("Compiladores")]
+        [SerializeField] private List<BaseCatScriptableObject> baseCats;
         
         private int currentNumCoffeeMachines;
         private int currentNumIceCreamMachines;
@@ -30,7 +33,9 @@ namespace Managers
         
         public static event Action<int> OnCoinsChanged;
         public static event Action<int> OnDayChanged;
-        
+
+        public bool CanPlay { get; private set; } = false;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -47,6 +52,7 @@ namespace Managers
         private void InitializeGameData()
         {
             ItemRegistry.Initialize(itemRegistryData.items);
+            CatRegistry.Initialize(baseCats);
             DropRates.Initialize(dropRatesData.dropRates);
         }
 
@@ -70,14 +76,19 @@ namespace Managers
         }
         
         /************* CONTROLLER SPAWNER DIAS *************/
+        public void SetNewDaySpawner(DaySpawnerScriptableObject faseGerada)
+        {
+            CanPlay = true;
+            daySpawnerData =  faseGerada;
+        }
         
         public int GetCurrentDay() => currentDay;
         
-        public int GetMaxNumberDay() => daySpawnerData.days.Length;
+        public int GetMaxNumberDay() => daySpawnerData.days.Count;
         
         public Day GetCurrentDayData()
         {
-            if (daySpawnerData != null && currentDay < daySpawnerData.days.Length)
+            if (daySpawnerData != null && currentDay < daySpawnerData.days.Count)
             {
                 return daySpawnerData.days[currentDay];
             }
